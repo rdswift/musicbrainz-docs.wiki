@@ -1,4 +1,4 @@
-# Questions Regarding Proposed New RTD Site(s)
+# Questions Regarding Proposed New RTD Site
 
 The following are some questions to consider with respect to developing the MusicBrainz documentation site(s) on RTD.  The first set of questions **may** impact the settings on RTD, with other questions following.
 
