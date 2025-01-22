@@ -27,6 +27,9 @@ The following are some questions to consider with respect to developing the Musi
     * mayhem agrees on that, "but there are a lot of commits to `mb-server`, so that may speak for a separate repo."
     * Updated on merge seems fine, not on push. We merge only a few things a day at most in MBS, so I don't imagine it'd be a problem even if it updated every time unrelated code gets merged (I'd assume it's a quick process?), but in any case, changing the repo is something to consider later IMO. - reo
 
+* Do we want to host the site(s) on RTD or self-host (or use GitHub Pages)?
+    * rdswift notes that we currently use GitHub Pages to serve the Picard User Guide.
+
 ### Additional Questions
 
 * Do we use separate RTD sites for "User" and "Developer" documentation, or use different sections in the same documentation site?
