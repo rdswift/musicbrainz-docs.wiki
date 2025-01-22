@@ -4,40 +4,60 @@ The following are some questions to consider with respect to developing the Musi
 
 ### Questions that may impact setup on RTD
 
-* Do we want to serve prior versions of the documentation or just the current / latest version?  (rdswift recommendation is to only serve the latest version. wileyfoxyx recommendation is to serve the prior version for important pages or those that have higher chance of being updated often, and latest version for the rest of the documentation.)
+* Do we want to serve prior versions of the documentation or just the current / latest version?
+    * rdswift recommendation is to only serve the latest version.
+    * wileyfoxyx recommendation is to serve the prior version for important pages or those that have higher chance of being updated often, and latest version for the rest of the documentation.
     * Given the docs live in a repo with version control, so people can go look at history, I think serving the latest is just fine. Nothing should be updated anyway without someone else double-checking it (ideally the repo would require approval by a team member to merge, once we are live). - reo
 
-* What do we want as the version number?  (rdswift suggestion is to use the date the version was published in the form YYYY-MM-DD.)
+* What do we want as the version number?
+    * rdswift suggestion is to use the date the version was published in the form YYYY-MM-DD.
     * YYYY-MM-DD.X (with X being a number starting at 0) is what we use in MBS nowadays to allow for cases where there's two releases on the same day (for example for fixing an error that slipped through). - reo
 
-* Do we want to (eventually) allow the site to be translated so that it can be served in other languages?  (rdswift suggestion is yes.  This **may** impact the way that the language-specific style guides are presented.  Currently they are shown in English with a version for the specific language following, which is not always a direct translation.)
+* Do we want to (eventually) allow the site to be translated so that it can be served in other languages?
+    * rdswift suggestion is yes.  This **may** impact the way that the language-specific style guides are presented.  Currently they are shown in English with a version for the specific language following, which is not always a direct translation.
     * Not only want to but must, but that's a second step after getting the whole setup working. Language-specific guidelines should stay as they are for now until we can actually translate them, we can discuss possible changes once we can (it's unclear anyway whether we should translate line per line like server code or on bigger chunks, I'd be happy with the whole page or at least whole segments being translatable in a more free-form way than for the site itself). - reo
 
-* Do we want to include the documentation as a new branch of the `musicbrainz-server` repo, or as a separate repo, or in the `master` or `production` branch?  (rdswift suggests a new branch, possibly called `documentation`, in the `musicbrainz-server` repo, because this might allow automatically updating some of the content such as database schema.  This decision may also impact user access settings such as who is allowed to authorize GitHub actions, and approve or merge changes.  Can a branch be set up with different access permissions from the rest of the repo?  mayhem suggests a new repo "for better fine grained access controls.")
+* Do we want to include the documentation as a new branch of the `musicbrainz-server` repo, or as a separate repo, or in the `master` or `production` branch?
+    * rdswift suggests a new branch, possibly called `documentation`, in the `musicbrainz-server` repo, because this might allow automatically updating some of the content such as database schema.  This decision may also impact user access settings such as who is allowed to authorize GitHub actions, and approve or merge changes.  Can a branch be set up with different access permissions from the rest of the repo?
+    * mayhem suggests a new repo "for better fine grained access controls."
     * I would keep it separate for now until it's working properly, then we can consider more calmly whether it can be integrated further (whether we can actually serve it under /doc pages inside the MB page, for example, using MB interface, similar to current docs). - reo
 
-* Do we want the RTD site to be updated automatically whenever there is a commit pushed to the branch or a PR merged, or do we only want the RTD site updated manually?  (rdswift suggests that it be updated automatically on a push or merge. mayhem agrees on that, "but there are a lot of commits to `mb-server`, so that may speak for a separate repo.")
+* Do we want the RTD site to be updated automatically whenever there is a commit pushed to the branch or a PR merged, or do we only want the RTD site updated manually?
+    * rdswift suggests that it be updated automatically on a push or merge.
+    * mayhem agrees on that, "but there are a lot of commits to `mb-server`, so that may speak for a separate repo."
     * Updated on merge seems fine, not on push. We merge only a few things a day at most in MBS, so I don't imagine it'd be a problem even if it updated every time unrelated code gets merged (I'd assume it's a quick process?), but in any case, changing the repo is something to consider later IMO. - reo
 
 ### Additional Questions
 
-* Do we use separate RTD sites for "User" and "Developer" documentation, or use different sections in the same documentation site?  (rdswift comment is that using different sites would allow us to easily differentiate the documentation, perhaps even using different colour schemes.)
+* Do we use separate RTD sites for "User" and "Developer" documentation, or use different sections in the same documentation site?
+    * rdswift comment is that using different sites would allow us to easily differentiate the documentation, perhaps even using different colour schemes.
     * This is something we should talk about with the MB team - differentiating the docs makes sense, but first question should be whether the end goal is even to live in RTD or whether we can do better I think. - reo
 
-* What do we want on the RTD site and what do we want on a wiki site?  (rdswift recommends putting as much content as possible on the RTD site, leaving the wiki for user-contributed and user-managed content such as specific hints and tips regarding usage, and lists of things like user scripts that may change frequently.  In addition to things that are pretty much static, anything that requires MusicBrainz team approval should be on the RTD site so that changes are tracked through the git repository and the content is curated with a set approval process.  This would include things like Style Guides and Code of Conduct as an absolute minimum.  The goal should be that the RTD site is as stand-alone and complete as possible, and be the first choice for user documentation. wileyfoxyx agrees with that, but thinks that some of the popular user-contributed pages might be put on the RTD site with a relevant note asking users to check the prior version on wiki.)
+* What do we want on the RTD site and what do we want on a wiki site?
+    * rdswift recommends putting as much content as possible on the RTD site, leaving the wiki for user-contributed and user-managed content such as specific hints and tips regarding usage, and lists of things like user scripts that may change frequently.  In addition to things that are pretty much static, anything that requires MusicBrainz team approval should be on the RTD site so that changes are tracked through the git repository and the content is curated with a set approval process.  This would include things like Style Guides and Code of Conduct as an absolute minimum.  The goal should be that the RTD site is as stand-alone and complete as possible, and be the first choice for user documentation.
+    * wileyfoxyx agrees with that, but thinks that some of the popular user-contributed pages might be put on the RTD site with a relevant note asking users to check the prior version on wiki.
     * I'd probably expect to get rid of the wiki eventually anyway. If there's some stuff that *really* needs to be a wiki, it could possibly use [Discourse wiki posts](https://meta.discourse.org/t/editing-and-creating-wiki-posts/30801) - things I can think of are mostly only collaborative projects that are expected to live for a while and then be removed, like "here's a list of releases that need work, remove them once done". - reo
 
-* How do we want to handle linking back to the wiki from the RTD site?  (rdswift suggests that top level topic index/landing pages be created on the wiki to server as the link points from the RTD site.  This will provide a stable link for RTD and still allow the users to manage the lists and access points to the user-contributed content, which will likely be more dynamic than the RTD site content.)
+* How do we want to handle linking back to the wiki from the RTD site?
+    * rdswift suggests that top level topic index/landing pages be created on the wiki to server as the link points from the RTD site.  This will provide a stable link for RTD and still allow the users to manage the lists and access points to the user-contributed content, which will likely be more dynamic than the RTD site content.
     * Why would we want to link to the wiki to begin with? The whole point is to replace the wiki. Specific links could exist temporarily for things that belong in the wiki until we have a better way. - reo
 
-* How do we handle links from the wiki and the MusicBrainz site to the RTD site?  (rdswift expects this to be much easier than linking to the wiki because the RTD site navigation links will be more consistent and considerably less dynamic.  Links from the wiki and MusicBrainz site can be context-sensitive, and should be opened in a new tab/window so as to avoid losing the user's workflow.)
+* How do we handle links from the wiki and the MusicBrainz site to the RTD site?
+    * rdswift expects this to be much easier than linking to the wiki because the RTD site navigation links will be more consistent and considerably less dynamic.  Links from the wiki and MusicBrainz site can be context-sensitive, and should be opened in a new tab/window so as to avoid losing the user's workflow.
     * MB already has /doc links, I expect we'd just replace them. Ideally RTD would work with /doc links and not be such a separate thing at all, but that might not be doable (or at least doable at first) so just changing the links is fine once they are stable-ish. - reo
 
-* How do we want to handle acknowledging contributors and appealing for new contributors?  (rdswift suggests including a page on the RTD site in the first section identifying / acknowledging the people that have contributed similar to that for the [Picard User Guide](https://picard-docs.musicbrainz.org/en/about_picard/acknowledgements.html), and include the information on how others may help out.  Perhaps we can use something similar to [CONTRIBUTING.md](https://github.com/metabrainz/musicbrainz-docs/blob/main/CONTRIBUTING.md) located on the "proof of concept" repository.)
+* How do we want to handle acknowledging contributors and appealing for new contributors?
+    * rdswift suggests including a page on the RTD site in the first section identifying / acknowledging the people that have contributed similar to that for the [Picard User Guide](https://picard-docs.musicbrainz.org/en/about_picard/acknowledgements.html), and include the information on how others may help out.  Perhaps we can use something similar to [CONTRIBUTING.md](https://github.com/metabrainz/musicbrainz-docs/blob/main/CONTRIBUTING.md) located on the "proof of concept" repository.
     * The repo itself should acknowledge contributors by virtue of having commit history, but if we really feel a need to have a separate page in the docs for it, we can just add it. - reo
 
 * How do we want to handle the review and approval process?  Need to consider who has access and what role they play in the process.
     * I would expect the MBS team + possibly Aerozol would be doing the approval / merging, but commenting, suggesting and reviewing should of course be open to anyone on github who wants to have a say. - reo
 
-* Do we want any GitHub actions set up for things like tests such as RST linting, and a test build of the site?  (rdswift assumes that, if so, these actions should complete successfully before a PR can be merged.)
+* Do we want any GitHub actions set up for things like tests such as RST linting, and a test build of the site?
+    * rdswift assumes that, if so, these actions should complete successfully before a PR can be merged.
     * While I haven't looked at what that implies exactly, it sounds sensible. Is it possible to also generate a test view that users and reviewers can check once the PR is open, but without affecting the official docs site since it's unmerged/unapproved? - reo
+
+**maymem's comments**: Very good set of questions! My opinion on all of these is that I agree with Bob Swift's thoughts here. Additional thoughts: Repo question: Having one repo is good for referring to constants that might need to be documented, but the release cycles/branches might make a separate repo better. given what was covered in the doc I am not longer sure that the same repo is the best idea. But, why would we need a branch with different access perms? I think the PR review process is good enough that we don't need to worry about that.
+On commits automatically updatings: yes, we want that. But there are a lot of commits to mb-server, so that may speak for a separate repo.
+As for the review/approval process, I really am thinking a separate repo is the way to go -- for better fine grained access controls.
+For all other points in that doc: You've got your finger on the pulse, Bob Swift!
