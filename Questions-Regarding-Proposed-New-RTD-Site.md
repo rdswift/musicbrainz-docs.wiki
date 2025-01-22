@@ -10,9 +10,9 @@ The following are some questions to consider with respect to developing the Musi
 
 * Do we want to (eventually) allow the site to be translated so that it can be served in other languages?  (rdswift suggestion is yes.  This **may** impact the way that the language-specific style guides are presented.  Currently they are shown in English with a version for the specific language following, which is not always a direct translation.)
 
-* Do we want to include the documentation as a new branch of the `musicbrainz-server` repo, or as a separate repo, or in the `master` or `production` branch?  (rdswift suggests a new branch, possibly called `documentation`, in the `musicbrainz-server` repo, because this might allow automatically updating some of the content such as database schema.  This decision may also impact user access settings such as who is allowed to authorize GitHub actions, and approve or merge changes.  Can a branch be set up with different access permissions from the rest of the repo?)
+* Do we want to include the documentation as a new branch of the `musicbrainz-server` repo, or as a separate repo, or in the `master` or `production` branch?  (rdswift suggests a new branch, possibly called `documentation`, in the `musicbrainz-server` repo, because this might allow automatically updating some of the content such as database schema.  This decision may also impact user access settings such as who is allowed to authorize GitHub actions, and approve or merge changes.  Can a branch be set up with different access permissions from the rest of the repo?  mayhem suggests a new repo "for better fine grained access controls.")
 
-* Do we want the RTD site to be updated automatically whenever there is a commit pushed to the branch or a PR merged, or do we only want the RTD site updated manually?  (rdswift suggests that it be updated automatically on a push or merge.)
+* Do we want the RTD site to be updated automatically whenever there is a commit pushed to the branch or a PR merged, or do we only want the RTD site updated manually?  (rdswift suggests that it be updated automatically on a push or merge. mayhem agrees on that, "but there are a lot of commits to `mb-server`, so that may speak for a separate repo.")
 
 ### Additional Questions
 
