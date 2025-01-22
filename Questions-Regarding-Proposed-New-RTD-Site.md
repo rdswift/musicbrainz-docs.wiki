@@ -8,6 +8,7 @@ The following are some questions to consider with respect to developing the Musi
     * rdswift recommendation is to only serve the latest version.
     * wileyfoxyx recommendation is to serve the prior version for important pages or those that have higher chance of being updated often, and latest version for the rest of the documentation.
     * Given the docs live in a repo with version control, so people can go look at history, I think serving the latest is just fine. Nothing should be updated anyway without someone else double-checking it (ideally the repo would require approval by a team member to merge, once we are live). - reo
+    * Same as reo, if this is being served via version control, which has dev oversight, I don't see a point in surfacing older versions (unless it is unobtrusive and no extra work) - aerozol
 
 * What do we want as the version number?
     * rdswift suggestion is to use the date the version was published in the form YYYY-MM-DD.
@@ -35,15 +36,19 @@ The following are some questions to consider with respect to developing the Musi
 * Do we use separate RTD sites for "User" and "Developer" documentation, or use different sections in the same documentation site?
     * rdswift comment is that using different sites would allow us to easily differentiate the documentation, perhaps even using different colour schemes.
     * This is something we should talk about with the MB team - differentiating the docs makes sense, but first question should be whether the end goal is even to live in RTD or whether we can do better I think. - reo
+    * I am for separate sites from a UX point of view. Someone looking for developer documentation is very unlikely to be looking for style guidelines, and vice versa. e.g. if a user searches for "artist" in a styleguide wiki they will just get the style page/s they want. - aerozol
 
 * What do we want on the RTD site and what do we want on a wiki site?
     * rdswift recommends putting as much content as possible on the RTD site, leaving the wiki for user-contributed and user-managed content such as specific hints and tips regarding usage, and lists of things like user scripts that may change frequently.  In addition to things that are pretty much static, anything that requires MusicBrainz team approval should be on the RTD site so that changes are tracked through the git repository and the content is curated with a set approval process.  This would include things like Style Guides and Code of Conduct as an absolute minimum.  The goal should be that the RTD site is as stand-alone and complete as possible, and be the first choice for user documentation.
     * wileyfoxyx agrees with that, but thinks that some of the popular user-contributed pages might be put on the RTD site with a relevant note asking users to check the prior version on wiki.
     * I'd probably expect to get rid of the wiki eventually anyway. If there's some stuff that *really* needs to be a wiki, it could possibly use [Discourse wiki posts](https://meta.discourse.org/t/editing-and-creating-wiki-posts/30801) - things I can think of are mostly only collaborative projects that are expected to live for a while and then be removed, like "here's a list of releases that need work, remove them once done". - reo
+    * It's a good idea to start with styleguide and then see if we/anyone has the time and inclination to maintain more pages. If we have things like the CoC depends on if it is a Style RTD or a User Guide RTD, but I guess repeating the CoC can't hurt (as long as someone is maintaining it in this extra location). Sounds like you are keen to have it as a User Guide Bob, if you and wiley are keen that sounds fine. I would not commit myself to moving more than we need to, because of my limited time availability - aerozol
+    * I think it is a bad idea to assume we will get rid of the wiki. Though it has caused some people headaches it is extremely useful, and I (and presumably other users too) use random old pages on there all the time. I suspect getting rid of it would be like how the old forums were completely removed and then we had to listen to promises to resurrect the posts for years, until they too tailed off... - aerozol
 
 * How do we want to handle linking back to the wiki from the RTD site?
     * rdswift suggests that top level topic index/landing pages be created on the wiki to server as the link points from the RTD site.  This will provide a stable link for RTD and still allow the users to manage the lists and access points to the user-contributed content, which will likely be more dynamic than the RTD site content.
     * Why would we want to link to the wiki to begin with? The whole point is to replace the wiki. Specific links could exist temporarily for things that belong in the wiki until we have a better way. - reo
+    * No need to link to the wiki imo? Main thing is that the wiki pages redirect to the RTD. Maybe a single link to the Wiki in the sidebar of the User guide RTD, though - aerozol
 
 * How do we handle links from the wiki and the MusicBrainz site to the RTD site?
     * rdswift expects this to be much easier than linking to the wiki because the RTD site navigation links will be more consistent and considerably less dynamic.  Links from the wiki and MusicBrainz site can be context-sensitive, and should be opened in a new tab/window so as to avoid losing the user's workflow.
