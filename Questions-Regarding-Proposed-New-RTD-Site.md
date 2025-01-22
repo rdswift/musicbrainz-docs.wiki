@@ -28,7 +28,7 @@ The following are some questions to consider with respect to developing the Musi
     * Updated on merge seems fine, not on push. We merge only a few things a day at most in MBS, so I don't imagine it'd be a problem even if it updated every time unrelated code gets merged (I'd assume it's a quick process?), but in any case, changing the repo is something to consider later IMO. - reo
 
 * Do we want to host the site(s) on RTD or self-host (or use GitHub Pages)?
-    * rdswift notes that we currently use GitHub Pages to serve the Picard User Guide.  Although it works, the code I put together to make it all work is a bit of a hack.  See the [index.html](https://github.com/metabrainz/picard-docs/blob/gh-pages/index.html) file for an example.  This will be **much** less of an issue if we are only going to server the latest version of the site.
+    * rdswift notes that we currently use GitHub Pages to serve the Picard User Guide.  Although it works, the code I put together to make it all work is a bit of a hack.  See the [index.html](https://github.com/metabrainz/picard-docs/blob/gh-pages/index.html) file for an example.  This will be **much** less of an issue if we are only going to serve the latest version of the site.
 
 ### Additional Questions
 
