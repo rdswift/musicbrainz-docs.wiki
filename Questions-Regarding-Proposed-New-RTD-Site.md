@@ -26,6 +26,7 @@ The following are some questions to consider with respect to developing the Musi
     * mayhem suggests a new repo "for better fine grained access controls."
     * I would keep it separate for now until it's working properly, then we can consider more calmly whether it can be integrated further (whether we can actually serve it under /doc pages inside the MB page, for example, using MB interface, similar to current docs). - reo
     * bitmap +1 to separate repo
+    * rdswift changed his mind.  Agree with separate repo.
 
 * Do we want the RTD site to be updated automatically whenever there is a commit pushed to the branch or a PR merged, or do we only want the RTD site updated manually?
     * rdswift suggests that it be updated automatically on a push or merge.
@@ -68,15 +69,18 @@ The following are some questions to consider with respect to developing the Musi
     * rdswift suggests including a page on the RTD site in the first section identifying / acknowledging the people that have contributed similar to that for the [Picard User Guide](https://picard-docs.musicbrainz.org/en/about_picard/acknowledgements.html), and include the information on how others may help out.  Perhaps we can use something similar to [CONTRIBUTING.md](https://github.com/metabrainz/musicbrainz-docs/blob/main/CONTRIBUTING.md) located on the "proof of concept" repository.
     * The repo itself should acknowledge contributors by virtue of having commit history, but if we really feel a need to have a separate page in the docs for it, we can just add it. - reo
     * bitmap likes the idea of generating a list of contributors from the git history and publishing it
+    * rdswift +1 to bitmap's suggestion.  I assume this would be from the new documentation repo, so would only include documentation (and translation) contributions, rather than MusicBrainz website contributions?
 
 * How do we want to handle the review and approval process?  Need to consider who has access and what role they play in the process.
     * I would expect the MBS team + possibly Aerozol would be doing the approval / merging, but commenting, suggesting and reviewing should of course be open to anyone on github who wants to have a say. - reo
     * bitmap suggests setting up a custom docs team on github which can include MB contractors and other trusted contributors, and that PRs should require at least one approval from another team member before merging
+    * rdswift +1 to bitmap's suggestion
 
 * Do we want any GitHub actions set up for things like tests such as RST linting, and a test build of the site?
     * rdswift assumes that, if so, these actions should complete successfully before a PR can be merged.
     * While I haven't looked at what that implies exactly, it sounds sensible. Is it possible to also generate a test view that users and reviewers can check once the PR is open, but without affecting the official docs site since it's unmerged/unapproved? - reo
     * bitmap +1 to linting and likes the idea of a test build for reviewers to preview the changes if feasible
+    * rdswift says, "Hey, we're programmers.  Anything is possible!"  Seriously though, we could set it up such that we can build the html and copy (rsync?) it to a test/beta server.  Might have to maintain a separate `publish` branch or something that would only be updated when we ant the resulting build to update the html documents on the production server.  There is already a utility to build the html files locally that I use to check individual pages (and basic navigation) with a browser.
 
 **maymem's comments**: Very good set of questions! My opinion on all of these is that I agree with Bob Swift's thoughts here. Additional thoughts: Repo question: Having one repo is good for referring to constants that might need to be documented, but the release cycles/branches might make a separate repo better. given what was covered in the doc I am not longer sure that the same repo is the best idea. But, why would we need a branch with different access perms? I think the PR review process is good enough that we don't need to worry about that.
 On commits automatically updatings: yes, we want that. But there are a lot of commits to mb-server, so that may speak for a separate repo.
