@@ -58,7 +58,7 @@
 
 * Merge the pull request with the initial documentation.  This should result in the documents being published on ReadTheDocs.
 
-* Create the appropriate **musicbrainz.org** URLs pointing to the documents on ReadTheDocs.
+* Create the appropriate **musicbrainz.org**-based URLs pointing to the documents on ReadTheDocs.
 
 * Update the links on the **\*.MusicBrainz.org** sites to point to the new documents on ReadTheDocs.
 
