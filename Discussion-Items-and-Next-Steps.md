@@ -17,7 +17,7 @@
 
 * Both documents will be published and hosted on ReadTheDocs.
 
-* Appropriate **musicbrainz.org**-based URLs will be created pointing to the documents on ReadTheDocs.
+* Appropriate **musicbrainz.org**-based URLs will be created pointing to the documents on ReadTheDocs.  [More information](https://docs.readthedocs.com/platform/stable/guides/redirects.html).
 
 * Only the latest version of each document will be available on ReadTheDocs.  The revision history is maintained on the GitHub repository.
 
@@ -58,7 +58,7 @@
 
 * Merge the pull request with the initial documentation.  This should result in the documents being published on ReadTheDocs.
 
-* Create the appropriate **musicbrainz.org**-based URLs pointing to the documents on ReadTheDocs.
+* Create the appropriate **musicbrainz.org**-based URLs pointing to the documents on ReadTheDocs.  [More information](https://docs.readthedocs.com/platform/stable/guides/redirects.html).
 
 * Update the links on the **\*.MusicBrainz.org** sites to point to the new documents on ReadTheDocs.
 
