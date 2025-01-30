@@ -1,5 +1,8 @@
 There have been a number of different suggestions and preferences expressed with respect to the setup of the MusicBrainz documentation on GitHub and ReadTheDocs.  All have their potential benefits, however not all are mutually compatible.  This review is intended to provide additional analysis and a clear means of evaluating the various options available, so that the "correct" (i.e. best compromise) option can be agreed upon to move forward.
 
+Research of each of the options has been done by @wileyfoxyx, and analysis of the information and recommendations has been done by @wileyfoxyx and @rdswift jointly.
+
+
 ## Assumptions and Constraints
 
 The following are the assumptions and constrants upon which the analysis is based:
