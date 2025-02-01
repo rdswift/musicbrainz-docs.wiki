@@ -5,7 +5,7 @@ There have been a number of different suggestions and preferences expressed with
 The following are the assumptions upon which the analysis is based:
 
 * [Confirmed] The documentation will be developed using Sphinx, and individual pages can be provided in either restructuredtext (reST) or markdown (MD) format.  The project will support both formats.
-  * rdswift has confirmed that this is possible, and using Sphinx (which is natively supported by ReadTheDocs) also provides support for translation into other languages.
+  * @rdswift has confirmed that this is possible, and using Sphinx (which is natively supported by ReadTheDocs) also provides support for translation into other languages.
 
 * [Confirmed] Only the latest version of each of the documents will be available (hosted on ReadTheDocs).  Revision tracking will be available through GitHub if required.
 
@@ -62,11 +62,11 @@ This section provides some information for possible consideration when evaluatin
 
 ### Single ReadTheDocs project for both documents
 
-This may be possible, but I (@rdswift) have yet to find an example (or guideline) of how this would be implemented.  Perhaps this would be done as a sub-project; however my understanding is that this would need to be served under the same URL, and would make it difficult (if even possible) to serve the document in different languages.  For this reason I suggest that this be ranked as a low priority when evaluating options.
+This may be possible, but I (@rdswift) have yet to find an example (or guideline) of how this would be implemented.  Perhaps this would be done as a sub-project, however my understanding is that this would need to be served under the same URL, and would make it difficult (if even possible) to serve the document in different languages.  For this reason I suggest that this be ranked as a low priority when evaluating options.
 
 ### Single GitHub repository for both documents
 
-This is certainly possible, although it requires some additional software (Sphinx plugins) and is a bit more complex to set up initially.  In fact, the two documents (User Guide and Developer Guide) for ReadTheDocs itself are set up in a single branch in a single repository (different subdirectories of a common "doc" directory).  There are some potential benefits to this such as pages that are shared between both documents (e.g. Code of Conduct).  I (@rdswift) believe that it is possible to use different themes / color schemes for the different documents, but I have yet to confirm that.
+This is certainly possible, although it requires some additional software (Sphinx plugins) and is a bit more complex to set up initially.  In fact, the two documents (User Guide and Developer Guide) for ReadTheDocs itself are set up in a single branch in a single repository (different subdirectories of a common "doc" directory).  There are some potential benefits to this such as a single copy of pages that are shared between both documents (e.g. Code of Conduct).  I (@rdswift) believe that it is possible to use different themes / color schemes for the different documents, but I have yet to confirm that.
 
 My (@rdswift) understanding is that each of the documents is managed under its own project on ReadTheDocs, with each project pointing to the same repository and branch.  That being the case, I suspect that a push or merging a pull request to the branch would trigger a build / publication of both documents.  There may be a way to limit this to publishing only the impacted document, but I haven't found one yet.
 
@@ -76,9 +76,9 @@ The preference to assign a version number in the format YYYY-MM-DD.X (where "X" 
 
 ### Translation to other languages
 
-My (@rdswift) understanding is that Weblate will not automatically create/update the translation template (\*.pot) or translation (\*.po) files when the source \*.rst or \*.md files are updated.  If that is the case this will have to be done manually when updating the documention.  This is the way it is currently done for the Picard User Guide, and a script has been developed to (re-)build the files as required.  If not done as the final step on a commit (push or pull request merge) to avoid merge conflicts, it can be done as a separate commit initiated by the maintainer performing the push / merge at any time after the initial push / merge.
+My (@rdswift) understanding is that Weblate will not automatically create / update the translation template (\*.pot) or translation (\*.po) files when the source \*.rst or \*.md files are updated.  If that is the case, these additions / updates will have to be done manually when updating the documention.  This is the way it is currently handled for the Picard User Guide, and a script has been developed to (re-)build the files as required.  If not done as the final step on a commit (push or pull request merge) to help avoid merge conflicts, it can be done as a separate commit initiated by the maintainer performing the push / merge, at any time after the initial push / merge.
 
-My (@rdswift) assumption is that when translations are performed on Weblate, they are transferred to the GitHub repository via a commit pushed to the branch.  Since the intent is that a push will automatically trigger an update to the published documents, this will require that all translation quality assurance review/approval must be managed via Weblate.
+My (@rdswift) assumption is that when translations are performed on Weblate, they are transferred to the GitHub repository via a commit pushed to the branch.  This is how it is being done for the Picard User Guide project.  Since the intent is that a push will automatically trigger an update to the published documents, this will require that all translation quality assurance review/approval must be managed via Weblate.
 
 ## Configuration Options
 
@@ -99,7 +99,7 @@ A single GitHub repository with a single branch managed under a single ReadTheDo
 
 **Limitations:**
 
-* It might be difficult to preview changes on-line before deploying them.
+* It may be difficult to preview changes on-line before deploying them.
 
 * It may not be possible to publish the documents with different domain names.
 
@@ -116,7 +116,7 @@ The option does not appear to comply with the constraints regarding publication 
 
 **Description:**
 
-A single GitHub repository with a single branch managed under a separate ReadTheDocs projects for each document.
+A single GitHub repository with a single branch managed under a separate ReadTheDocs project for each document.
 
 **Benefits:**
 
@@ -128,7 +128,7 @@ A single GitHub repository with a single branch managed under a separate ReadThe
 
 * Allows each document to have a different version number from the other (when published manually via ReadTheDocs).
 
-* Allows each document to be published with a separate domain name.
+* Allows each document to be published (hosted) with a separate domain name.
 
 **Limitations:**
 
@@ -140,7 +140,7 @@ A single GitHub repository with a single branch managed under a separate ReadThe
 
 This is actually the way that ReadTheDocs manages their own "User Guide" and "Developer Guide" documents.
 
-This option appears to comply with of the constraints that have been identified.
+This option appears to comply with all of the constraints that have been identified.
 
 
 ### Option 1r2b1p (1 repository, 2 branches, 1 ReadTheDocs project)
@@ -157,7 +157,9 @@ A single GitHub repository with two branches (one for each document) managed und
 
 **Limitations:**
 
-* It might be difficult to preview changes on-line before deploying them.
+* Requires duplication of pages and information common to both documents.
+
+* It may be difficult to preview changes on-line before deploying them.
 
 * It may not be possible to publish the documents with different domain names.
 
@@ -194,7 +196,7 @@ A single GitHub repository with two branches (one for each document), but each b
 
 **Comments:** 
 
-This option appears to comply with of the constraints that have been identified.
+This option appears to comply with all of the constraints that have been identified.
 
 
 ### Option 2r1b1p (2 repositories, 1 branch per repository, 1 ReadTheDocs project)
@@ -217,7 +219,7 @@ Two separate repositories (e.g., `docs` and `dev-docs`), each with a single bran
 
 * Requires configuring ReadTheDocs to handle multiple repositories, which can be complex.
 
-* Contributors need to navigate between repositories, increasing friction.
+* Contributors need to navigate between repositories.
 
 * It might be difficult to preview changes on-line before deploying them.
 
@@ -250,8 +252,6 @@ Two separate repositories, each with its own ReadTheDocs project.
 
 **Limitations:**
 
-* Most complex setup in terms of maintenance.
-
 * Requires duplication of pages and information common to both documents.
 
 * Contributors need to navigate between repositories.
@@ -268,8 +268,8 @@ This option appears to comply with of the constraints that have been identified.
 
 |                                        | 1r1b1p         | 1r1b2p          | 1r2b1p         | 1r2b2p | 2r1b1p         | 2r1b2p |
 | :------------------------------------- | :------------: | :-------------: | :------------: | :----: | :------------: | :----: |
-| Number of GitHub repos                 | 1              | 1               | 1              | 1      | 2              | 2      |
-| Number of branches per repo            | 1              | 1               | 2              | 2      | 1              | 1      |
+| Number of GitHub repositories          | 1              | 1               | 1              | 1      | 2              | 2      |
+| Number of branches per repository      | 1              | 1               | 2              | 2      | 1              | 1      |
 | Number of ReadTheDoc projects          | 1              | 2               | 1              | 2      | 1              | 2      |
 | Can share common material between docs | yes            | yes             | no             | no     | no             | no     |
 | Separate access rights per document    | no             | no              | no             | no     | yes            | yes    |
@@ -283,14 +283,14 @@ Notes:
 2. If published manually from the document's ReadTheDocs project.
 3. Currently assumed because one document will be published as a sub-project of the other document.  This is normally how other language translations are handled.
 
-Note that none of the options examined utilize a `draft` branch to prepare changes to the documentation for preview prior to publishing.  It is assumed that this will be done by reviewing the pull request builds (against the appropriate branch) processed on the ReadTheDocs project.
+Note that none of the options examined utilize a `draft` branch to prepare changes to the documentation for preview prior to publishing.  It is assumed that this preview function will be done by reviewing the pull request builds (against the appropriate branch) processed on the ReadTheDocs project.  There is also a utility in the repository that has been developed to allow the user to build the site HTML files locally for review.
 
 
 ## Recommendations
 
-Based on the analysis, it appears that options "1r1b1p", "1r2b1p" and "2r1b1p" fail to to comply with the constraints regarding publication under different subdomains of the "musicbainz.org" domain and ability to publish different languages.  As such, they should be removed from consideration.
+Based on the analysis, it appears that options "1r1b1p", "1r2b1p" and "2r1b1p" fail to comply with the constraints regarding publication under different subdomains of the "musicbainz.org" domain and ability to publish different languages.  As such, they should be removed from consideration.
 
-Of the remaining three, we need to weigh the impact of:
+Of the remaining three, we need to weigh the impact of the differentiators:
 * having separate access rights per document
 * sharing common material between the documents
 
