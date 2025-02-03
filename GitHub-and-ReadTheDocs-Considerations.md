@@ -66,9 +66,11 @@ This may be possible, but I (@rdswift) have yet to find an example (or guideline
 
 ### Single GitHub repository for both documents
 
-This is certainly possible, although it requires some additional software (Sphinx plugins) and is a bit more complex to set up initially.  In fact, the two documents (User Guide and Developer Guide) for ReadTheDocs itself are set up in a single branch in a single repository (different subdirectories of a common "doc" directory).  There are some potential benefits to this such as a single copy of pages that are shared between both documents (e.g. Code of Conduct).  I (@rdswift) believe that it is possible to use different themes / color schemes for the different documents, but I have yet to confirm that.
+This is certainly possible, although it requires some additional software (Sphinx plugins) and is a bit more complex to set up initially.  In fact, the two documents (User Guide and Developer Guide) for ReadTheDocs itself are set up in a single branch in a single repository (different subdirectories of a common "doc" directory).  There may be some potential benefits to this such as a single copy of pages that are shared between both documents (e.g. Code of Conduct), althou I (@rdswift) haven't yet found a way to make it work.  I believe that it is possible to use different themes / color schemes for the different documents, but I have yet to confirm that.
 
-My (@rdswift) understanding is that each of the documents is managed under its own project on ReadTheDocs, with each project pointing to the same repository and branch.  That being the case, I suspect that a push or merging a pull request to the branch would trigger a build / publication of both documents.  There may be a way to limit this to publishing only the impacted document, but I haven't found one yet.
+My (@rdswift) understanding is that each of the documents is managed under its own project on ReadTheDocs, with each project pointing to the same repository and branch.  That being the case, I can confirm that a push or merging a pull request to the branch would trigger a build / publication of both documents.  There may be a way to limit this to publishing only the impacted document, but I haven't found one yet.
+
+Additionally, having both documents complicates managing the translation \*.pot, \*.po and \*.mo files.
 
 ### Document version numbering
 
@@ -292,10 +294,12 @@ Based on the analysis, it appears that options "1r1b1p", "1r2b1p" and "2r1b1p" f
 
 Of the remaining three, we need to weigh the impact of the differentiators:
 * having separate access rights per document
+* ability to publish each document separately from the other
 * sharing common material between the documents
+* ease of managing the documents
 
-Since sharing common material between documents will result in reduced work in maintaining and translating these common items in addition to avoiding the work of trying to keep the items synchronized, it is suggested that this should carry more weight when evaluating the options.  As such, the recommended option is "1r1b2p" which means one GitHub repository, one branch within the repository with each document in its own subdirectory of a common "doc" directory, and separate ReadTheDocs projects for each of the documents.
+Having separate access rights per document and being able to publish each document separately from the other, both imply that each document is maintained in a separate GitHub repository with its own ReadTheDocs project.  This would also simplify managing the translation files for each document, and allow the translations of each to happen at a different pace, with one document possibly being released in a different language before the other.
 
-Note that this means that any changes to the branch, for either document, will trigger (re-)publication of both documents with an updated version number (publication date) even if there were no changes to one (or both) of the documents.  
+Since sharing common material between documents will result in reduced work in maintaining and translating these common items in addition to avoiding the work of trying to keep the items synchronized, it would normally be suggested that this should carry more weight when evaluating the options.  Unfortunately, we have not yet found a way to make this work using a single repository, so cannot confirm that potential benefit.
 
-It should also be noted that this recommended option is the same configuration that ReadTheDocs uses for their own documentation (separate "User Guide" and "Developer Guide" documents).
+As such, the recommended option is "2r1b2p" which means two GitHub repositories (one for each document), one `main` branch within each repository, and separate ReadTheDocs projects for each of the documents (repositories).
